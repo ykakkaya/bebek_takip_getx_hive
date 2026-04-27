@@ -9,11 +9,14 @@ class Baby extends HiveObject {
   @HiveField(1)
   String? note;
   @HiveField(2)
-  double weight;
+  double weight; // Ağırlık gram (gr) cinsinden saklanır.
   @HiveField(3)
   double height;
   @HiveField(4)
   double head;
+
+  // Yardımcı metodlar
+  double get weightInKg => weight / 1000;
 
   Baby({
     required this.time,

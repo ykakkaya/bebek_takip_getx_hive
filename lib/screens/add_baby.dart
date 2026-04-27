@@ -1,131 +1,132 @@
-import 'package:bebek_takip/controllers/baby_controller.dart';
-import 'package:bebek_takip/main.dart';
 import 'package:bebek_takip/models/baby_models.dart';
-import 'package:bebek_takip/project_settings/project_color.dart';
-import 'package:bebek_takip/project_settings/project_text.dart';
+import 'package:bebek_takip/providers/baby_provider.dart';
+import 'package:bebek_takip/providers/theme_provider.dart';
+import 'package:bebek_takip/widgets/form_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
-import 'package:get/get.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-class AddBaby extends StatefulWidget {
+class AddBaby extends ConsumerStatefulWidget {
   const AddBaby({super.key});
 
   @override
-  State<AddBaby> createState() => _AddBabyState();
+  ConsumerState<AddBaby> createState() => _AddBabyState();
 }
 
-class _AddBabyState extends State<AddBaby> {
-  BabyController controller = Get.find();
-  TextEditingController heightController = TextEditingController();
-  TextEditingController weightController = TextEditingController();
-  TextEditingController headController = TextEditingController();
-  TextEditingController noteController = TextEditingController();
-  var _time = DateTime.now();
+class _AddBabyState extends ConsumerState<AddBaby> {
+  final _heightController = TextEditingController();
+  final _weightController = TextEditingController();
+  final _headController = TextEditingController();
+  final _noteController = TextEditingController();
+  DateTime _time = DateTime.now();
+
+  String? _heightError;
+  String? _weightError;
+  String? _headError;
+
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          ProjectText.addTitle,
-          style: TextStyle(color: ProjectColors.appBarTextColor),
-        ),
-        backgroundColor: ProjectColors.appbarColor,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_outlined,
-            color: ProjectColors.fabIconColor,
-          ),
-          onPressed: () {
-            Get.off(() => const IndexPage());
-          },
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Image.asset("assets/images/add_page.png"),
-              SizedBox(
-                height: Get.height * 0.05,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade100),
-                  onPressed: () {
-                    DatePicker.showDatePicker(
-                      context,
-                      minTime: DateTime(2021, 01, 01, 01, 01),
-                      locale: LocaleType.tr,
-                      onConfirm: (time) {
-                        _time = time;
-                        setState(() {});
-                      },
-                    );
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.date_range_outlined),
-                      Text("${ProjectText.addDateButtonText} : ${_time.day}/${_time.month}/${_time.year}"),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: Get.size.height * 0.02,
-              ),
-              inputTextField(ProjectText.addHeight, heightController),
-              SizedBox(
-                height: Get.size.height * 0.02,
-              ),
-              inputTextField(ProjectText.addWeight, weightController),
-              SizedBox(
-                height: Get.size.height * 0.02,
-              ),
-              inputTextField(ProjectText.addHead, headController),
-              SizedBox(
-                height: Get.size.height * 0.02,
-              ),
-              TextField(
-                maxLines: 3,
-                controller: noteController,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(
-                    label: Text(ProjectText.addNote),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(20))),
-              ),
-              SizedBox(
-                height: Get.size.height * 0.02,
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  double weight = double.tryParse(weightController.text) ?? 0;
-                  double height = double.tryParse(heightController.text) ?? 0;
-                  double head = double.tryParse(headController.text) ?? 0;
-                  String note = noteController.text ?? '';
-                  Baby baby = Baby(time: _time, weight: weight, height: height, note: note, head: head);
-                  controller.addBabyList(baby);
-                  Get.off(() => const IndexPage());
-                },
-                child: Text(ProjectText.addButtonText),
-              )
-            ],
-          ),
-        ),
-      ),
-    );
+  void dispose() {
+    _heightController.dispose();
+    _weightController.dispose();
+    _headController.dispose();
+    _noteController.dispose();
+    super.dispose();
   }
 
-  Widget inputTextField(
-    String text,
-    TextEditingController controller,
-  ) {
-    return TextField(
-      controller: controller,
-      keyboardType: TextInputType.number,
-      textInputAction: TextInputAction.next,
-      decoration:
-          InputDecoration(label: Text(text), border: OutlineInputBorder(borderRadius: BorderRadius.circular(20))),
+  bool _validate() {
+    bool valid = true;
+    setState(() {
+      _heightError = null;
+      _weightError = null;
+      _headError = null;
+
+      if (_heightController.text.isEmpty ||
+          double.tryParse(_heightController.text) == null) {
+        _heightError = 'Geçerli bir boy giriniz';
+        valid = false;
+      }
+      if (_weightController.text.isEmpty ||
+          double.tryParse(_weightController.text) == null) {
+        _weightError = 'Geçerli bir kilo giriniz';
+        valid = false;
+      }
+      if (_headController.text.isEmpty ||
+          double.tryParse(_headController.text) == null) {
+        _headError = 'Geçerli bir ölçü giriniz';
+        valid = false;
+      }
+    });
+    return valid;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final themeColor = ref.watch(themeProvider);
+    
+    return Scaffold(
+      backgroundColor: Colors.grey.shade50,
+      appBar: AppBar(
+        title: const Text('Yeni Ölçüm Ekle',
+            style: TextStyle(
+                color: Colors.white, fontWeight: FontWeight.bold)),
+        backgroundColor: themeColor,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_outlined,
+              color: Colors.white),
+          onPressed: () => context.go('/'),
+        ),
+        elevation: 0,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DatePickerCard(
+              selectedDate: _time,
+              onDateSelected: (date) => setState(() => _time = date),
+            ),
+            const SizedBox(height: 16),
+            MeasurementFormCard(
+              heightController: _heightController,
+              weightController: _weightController,
+              headController: _headController,
+              noteController: _noteController,
+              heightError: _heightError,
+              weightError: _weightError,
+              headError: _headError,
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () {
+                if (!_validate()) return;
+                final baby = Baby(
+                  time: _time,
+                  weight: double.parse(_weightController.text),
+                  height: double.parse(_heightController.text),
+                  head: double.parse(_headController.text),
+                  note: _noteController.text.isEmpty
+                      ? null
+                      : _noteController.text,
+                );
+                ref.read(babyProvider.notifier).addBaby(baby);
+                context.go('/');
+              },
+              icon: const Icon(Icons.save_outlined),
+              label: const Text('Kaydet',
+                  style: TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: themeColor,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -10,7 +10,7 @@ class HiveLocalStorage extends LocalStorage {
     getBox();
   }
 
-  getBox() async {
+  Future<void> getBox() async {
     babyBox = Hive.box<Baby>('babyBox');
   }
 
