@@ -2,7 +2,7 @@ import 'package:bebek_takip/models/baby_models.dart';
 import 'package:bebek_takip/project_settings/project_color.dart';
 import 'package:bebek_takip/services/notification_service.dart';
 import 'package:bebek_takip/project_settings/app_router.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:bebek_takip/providers/theme_provider.dart';
@@ -84,6 +84,7 @@ class MyApp extends ConsumerWidget {
       ),
       routerConfig: AppRouter.router,
       builder: (context, child) => UpgradeAlert(
+        navigatorKey: AppRouter.rootNavigatorKey,
         upgrader: Upgrader(languageCode: 'tr'),
         child: child!,
       ),

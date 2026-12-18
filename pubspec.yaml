@@ -2,32 +2,37 @@ name: bebek_takip
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 2.0.0+2
+version: 2.2.0+5
 
 environment:
-  sdk: '>=3.2.3 <4.0.0'
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
 
 dependencies:
   flutter:
     sdk: flutter
+  # material_ui 1.14.0, syncfusion_flutter_charts 36.1.28 ile çakışan bir
+  # `LoadingIndicator` sınıfı ekledi ve derleme hatası veriyor. Syncfusion bunu
+  # düzeltene kadar 1.13.x'te tutuyoruz.
+  material_ui: '>=1.13.0 <1.14.0'
 
-  cupertino_icons: ^1.0.2
-  flutter_riverpod: ^3.3.1
-  go_router: ^17.2.2
-  shared_preferences: ^2.3.5
-  animated_bottom_navigation_bar: ^1.3.0
+  cupertino_icons: ^2.0.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.1
+  shared_preferences: ^2.5.6
+  animated_bottom_navigation_bar: ^1.4.2
   hive: ^2.2.3
-  hive_flutter:
-  syncfusion_flutter_charts: ^33.2.3
-  flutter_datetime_picker_plus: ^2.1.0
-  flutter_local_notifications: ^21.0.0
-  timezone: ^0.11.0
-  workmanager: ^0.9.0
-  share_plus: ^13.1.0
-  path_provider: ^2.1.5
-  intl: ^0.20.2
-  upgrader: ^13.1.0
-  google_fonts: ^8.0.2
+  hive_flutter: ^1.1.0
+  syncfusion_flutter_charts: ^36.1.28
+  flutter_datetime_picker_plus: ^3.0.1
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  workmanager: ^0.10.10
+  share_plus: ^13.3.1
+  path_provider: ^2.1.7
+  intl: ^0.20.3
+  upgrader: ^14.0.0
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:

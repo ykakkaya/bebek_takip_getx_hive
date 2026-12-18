@@ -1,7 +1,7 @@
 import 'package:bebek_takip/providers/baby_datetime_provider.dart';
 import 'package:bebek_takip/providers/settings_provider.dart';
 import 'package:bebek_takip/providers/theme_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -122,14 +122,7 @@ class SettingsPage extends ConsumerWidget {
               ListTile(
                 leading: const Icon(Icons.business_outlined, color: Colors.blue),
                 title: const Text('Geliştirici', style: TextStyle(fontSize: 13)),
-                trailing: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    const Text('A8 Bilişim', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 15)),
-                    Text('(ykakkaya)', style: TextStyle(color: Colors.grey.shade500, fontSize: 11)),
-                  ],
-                ),
+                trailing: const Text('ykakkaya', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 15)),
               ),
             ],
           ),

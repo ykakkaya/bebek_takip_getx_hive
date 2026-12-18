@@ -1,5 +1,5 @@
 import 'package:bebek_takip/providers/baby_datetime_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
@@ -52,11 +52,12 @@ class _VaccineState extends ConsumerState<Vaccine> {
       builder: (context, Box<bool> box, _) {
         return ListView.builder(
           padding: const EdgeInsets.all(16),
-          itemCount: _periods.length + 1,
+          itemCount: _periods.length + 2,
           itemBuilder: (context, index) {
-            if (index == _periods.length) return const SizedBox(height: 80);
-            
-            final period = _periods[index];
+            if (index == 0) return _buildDisclaimer();
+            if (index == _periods.length + 1) return const SizedBox(height: 80);
+
+            final period = _periods[index - 1];
             DateTime? calculatedDate;
             if (birthDate != null) {
               calculatedDate = birthDate.add(Duration(days: period.daysFromBirth));
@@ -66,6 +67,31 @@ class _VaccineState extends ConsumerState<Vaccine> {
           },
         );
       },
+    );
+  }
+
+  Widget _buildDisclaimer() {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.amber.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.amber.shade200),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline, size: 18, color: Colors.amber.shade800),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'Aşı takvimi üzerine bu bilgiler tamamen bilgilendirme amaçlıdır. Detaylı bilgi için doktorunuza danışınız.',
+              style: TextStyle(fontSize: 12, color: Colors.amber.shade900),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

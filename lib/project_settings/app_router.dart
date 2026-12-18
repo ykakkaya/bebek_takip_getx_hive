@@ -7,15 +7,15 @@ import 'package:bebek_takip/screens/analiz_page.dart';
 import 'package:bebek_takip/screens/grafik_page.dart';
 import 'package:bebek_takip/screens/shopping_list_page.dart';
 import 'package:bebek_takip/screens/vaccine.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
-  static final _rootNavigatorKey = GlobalKey<NavigatorState>();
+  static final rootNavigatorKey = GlobalKey<NavigatorState>();
   static final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
   static final router = GoRouter(
-    navigatorKey: _rootNavigatorKey,
+    navigatorKey: rootNavigatorKey,
     initialLocation: '/analiz',
     routes: [
       ShellRoute(
@@ -48,12 +48,12 @@ class AppRouter {
       ),
       GoRoute(
         path: '/add-baby',
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const AddBaby(),
       ),
       GoRoute(
         path: '/update-baby',
-        parentNavigatorKey: _rootNavigatorKey,
+        parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) {
           final baby = state.extra as Baby;
           return UpdateBaby(baby: baby);
